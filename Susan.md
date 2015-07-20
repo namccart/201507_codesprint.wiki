@@ -10,8 +10,7 @@ The setup guidelines in two links given is very similar to setup process for DIC
 
 Here is the slide for how to setup LIDE-OCL
 
-
-![Building LIDE-OCL](https://drive.google.com/file/d/0B3M-UDlNbIvMNTY3V3dwcGJ4LVU/view?usp=sharing)
+![Build LIDE-OCL](https://drive.google.com/file/d/0B3M-UDlNbIvMOFlCUERBZGJ1RG8/view?usp=sharing)
 
 There are also introduction to LIDE and introduction to DICE documents on those websites. They are not updated yet for the new releases but they can help give more background.
 
