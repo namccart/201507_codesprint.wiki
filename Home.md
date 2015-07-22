@@ -3,3 +3,4 @@ Welcome to the 201507_codesprint wiki!
 * [[Susan]]
 * [[Doug]]
 * [[nathan]]
+* [[Eric]]
