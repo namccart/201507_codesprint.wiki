@@ -1,4 +1,4 @@
-app_search.cc
+Search tool (app_search.cc)
 
 	#include <iostream>
 	#include <dirent.h> //directory listing routines
@@ -58,3 +58,22 @@ app_search.cc
 
 		return 0;
 	}
+
+
+Common App Header (common_app.hh)
+	#ifndef COMMON_APP_HH
+	#define COMMON_APP_HH
+
+	#ifdef __cplusplus
+	extern "C"{
+	#endif
+
+	void gc_register(void);
+
+
+	#ifdef __cplusplus
+	}
+	#endif
+
+
+	#endif //COMMON_APP_HH
