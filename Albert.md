@@ -1,60 +1,60 @@
 app_search.cc
 
-#include <iostream>
-#include <dirent.h> //directory listing routines
-#include <dlfcn.h>  //library linking routines
+	#include <iostream>
+	#include <dirent.h> //directory listing routines
+	#include <dlfcn.h>  //library linking routines
 
-using namespace std;
+	using namespace std;
 
-int main(int argc, char **argv) {
-    //set up vars
-    DIR *dp;
-    struct dirent *dir_s;
-    string dir = "./apps-lib";
+	int main(int argc, char **argv) {
+		//set up vars
+		DIR *dp;
+		struct dirent *dir_s;
+		string dir = "./apps-lib";
 
-    //attempt to open directory
-    cout << " Searching apps path: " << dir << endl;
-    dp = opendir( dir.c_str() );
-    if(dp == NULL){
-        cout << " -Application directory not found." << endl;
-        return -1;
-    }
-
-
-    //browse through files
-    while ((dir_s = readdir(dp)) != NULL) {
-        if( dir_s->d_type != 0x8 ) continue;
-        cout << "\n  -File found: " << dir_s->d_name << endl;
-        string file = dir + "/" + dir_s->d_name;
+		//attempt to open directory
+		cout << " Searching apps path: " << dir << endl;
+		dp = opendir( dir.c_str() );
+		if(dp == NULL){
+			cout << " -Application directory not found." << endl;
+			return -1;
+		}
 
 
-        //attempt to load as a library
-        void *p_lib;
-        p_lib = dlopen( file.c_str(), RTLD_LAZY );
-        if ( p_lib == NULL){
-            cout << "  - Not a valid lib." << endl;
-            continue;
-        }
-        cout << "  - File opened as library." << endl;
+		//browse through files
+		while ((dir_s = readdir(dp)) != NULL) {
+			if( dir_s->d_type != 0x8 ) continue;
+			cout << "\n  -File found: " << dir_s->d_name << endl;
+			string file = dir + "/" + dir_s->d_name;
 
 
-        //look for our entry point of interest
-        void (*p_fn)(void);
-        *(void **)(&p_fn) = dlsym(p_lib, "gc_register");
-        if(p_fn == NULL){
-            cout << "  - Not a valid lib. Registration procedure not found." << endl;
-            dlclose(p_lib);
-            continue;
-        }
-
-        //register your library
-        (*p_fn)();
-
-        if(p_lib) dlclose(p_lib);
-    }
+			//attempt to load as a library
+			void *p_lib;
+			p_lib = dlopen( file.c_str(), RTLD_LAZY );
+			if ( p_lib == NULL){
+				cout << "  - Not a valid lib." << endl;
+				continue;
+			}
+			cout << "  - File opened as library." << endl;
 
 
-    if(dp) closedir(dp);
+			//look for our entry point of interest
+			void (*p_fn)(void);
+			*(void **)(&p_fn) = dlsym(p_lib, "gc_register");
+			if(p_fn == NULL){
+				cout << "  - Not a valid lib. Registration procedure not found." << endl;
+				dlclose(p_lib);
+				continue;
+			}
 
-    return 0;
-}
+			//register your library
+			(*p_fn)();
+
+			if(p_lib) dlclose(p_lib);
+		}
+
+
+		if(dp) closedir(dp);
+
+		return 0;
+	}
