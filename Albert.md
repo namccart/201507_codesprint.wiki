@@ -1,4 +1,5 @@
 Search tool (app_search.cc)
+Build with: g++ app-search.cc -o app-search -ldl
 
 	#include <iostream>
 	#include <dirent.h> //directory listing routines
@@ -61,6 +62,7 @@ Search tool (app_search.cc)
 
 
 Common App Header (common_app.hh)
+
 	#ifndef COMMON_APP_HH
 	#define COMMON_APP_HH
 
@@ -77,3 +79,15 @@ Common App Header (common_app.hh)
 
 
 	#endif //COMMON_APP_HH
+
+App .so Example (lte_app.cc)
+Build with: g++ -Wall -shared -fPIC -o lte.so lte_app.cc
+
+	#include "common_app.hh"
+	#include <iostream>
+
+
+	void gc_register(void)
+	{
+		std::cout << "...LIB INTERNAL LTE_APP REGISTRATION..." << std::endl;
+	}
