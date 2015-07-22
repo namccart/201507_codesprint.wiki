@@ -1,4 +1,4 @@
-Search tool (app_search.cc)
+Search tool (app_search.cc)  
 Build with: g++ app-search.cc -o app-search -ldl
 
 	#include <iostream>
@@ -80,7 +80,7 @@ Common App Header (common_app.hh)
 
 	#endif //COMMON_APP_HH
 
-App .so Example (lte_app.cc)
+App .so Example (lte_app.cc)  
 Build with: g++ -Wall -shared -fPIC -o lte.so lte_app.cc
 
 	#include "common_app.hh"
