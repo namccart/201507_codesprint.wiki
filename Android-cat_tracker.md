@@ -13,7 +13,8 @@ Now get opencv with the application added and build using your ndk:
     PKG_CONFIG_PATH=//home/namccart/android/android-toolchain/user/lib/pkgconfig \
     cmake -DCMAKE_TOOLCHAIN_FILE=~/android/lide/cmake/Toolchains/AndroidToolchain.cmake \
     -DANDROID_STANDALONE_TOOLCHAIN=/home/namccart/android/android-toolchain \
-    -DWITH_OPENCL=ON -DBUILD_opencv_apps=1 -DWITH_FFMPEG=1 ../
+    -DWITH_OPENCL=ON -DBUILD_opencv_apps=1 \
+    -DCODEC_DIR=/home/namccart/android/android-toolchain/user/lib ../
 
 The application now depends on the codec .so's, so you'll have to move those to your device.
 
