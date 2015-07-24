@@ -9,7 +9,7 @@ Now get opencv with the application added and build using your ndk:
 
     git@tiny.ltsnet.net:namccar/opencv_android.git
 
-    PKG_CONFIG_PATH=/home/namccart/android/android-toolchain/user/lib/pkgconfig \
+    PKG_CONFIG_PATH=//home/namccart/android/android-toolchain/user/lib/pkgconfig \
     cmake -DCMAKE_TOOLCHAIN_FILE=~/android/lide/cmake/Toolchains/AndroidToolchain.cmake \
     -DANDROID_STANDALONE_TOOLCHAIN=/home/namccart/android/android-toolchain \
     -DWITH_OPENCL=ON -DBUILD_opencv_apps=1 -DWITH_FFMPEG=1 ../
