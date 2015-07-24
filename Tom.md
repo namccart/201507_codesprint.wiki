@@ -17,4 +17,13 @@ To get knobs of a running flowgraph:
 
 NOTE: Must not make the RPC connection in an Activity's main thread -- we created an Executor (Executor.newSingleThreadExecutor) to launch a Runnable ("implements Runnable") class that does the actual connection.
 
+Opening page of App to get config info of the running flowgraph:
+
+![Config Page](https://github.com/namccart/201507_codesprint/blob/master/android_ctrlport_client0.png)
+
+Gets knobs and display results on another activity page:
+
+![Config Page](https://github.com/namccart/201507_codesprint/blob/master/android_ctrlport_client1.png)
+
+
 In Python, we have another layer that asks/checks what type of ControlPort backend is in use and calls the appropriate RPCConnection<Backend> client. Each client class has the same API to get/set knobs to make the user-level use very easy regardless of the backend.
