@@ -5,3 +5,4 @@ Welcome to the 201507_codesprint wiki!
 * [[nathan]]
 * [[Eric]]
 * [[Albert]]
+* [[Tom]]
